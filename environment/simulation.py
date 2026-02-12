@@ -1,4 +1,5 @@
 from environment.actions import Action
+from environment.observation import Observation
 
 class Simulation:
     def __init__(self, grid, agents):
@@ -7,6 +8,9 @@ class Simulation:
     
     def step(self):
         for agent in self.agents:
+            position = self.grid.agent_positions[agent.agent_id]
+            observation = Observation(self.grid, position)
+            agent.observe(observation)
             action = agent.act()
             self._apply_action(agent, action)
     

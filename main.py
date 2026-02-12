@@ -1,24 +1,21 @@
-from agents.base_agent import Agent
+from agents.random_agent import RandomAgent
 from environment.grid import Grid
 from environment.simulation import Simulation
-from environment.actions import Action
-
-class DummyAgent(Agent):
-    def observe(self, observation):
-        pass
-    
-    def act(self):
-        return Action.RIGHT
 
 def main():
     grid = Grid(width=5, height=5)
-    agent = DummyAgent(agent_id=1)
 
-    grid.add_agent(agent.agent_id, (0,0))
+    agents = [
+        RandomAgent(agent_id=1),
+        RandomAgent(agent_id=2),
+    ]
 
-    sim = Simulation(grid, [agent])
+    grid.add_agent(1, (0,0))
+    grid.add_agent(2, (4,4))
 
-    for step in range(5):
+    sim = Simulation(grid, agents)
+
+    for step in range(10):
         print(f"Step {step}")
         print(grid)
         sim.step()
