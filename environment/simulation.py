@@ -15,8 +15,15 @@ class Simulation:
             self._apply_action(agent, action)
     
     def _apply_action(self, agent, action):
-        x, y = self.grid.agent_positions[agent.agent_id]
+        position = self.grid.agent_positions[agent.agent_id]
 
+        if action == Action.COLLECT:
+            resource = self.grid.resource_at(position)
+            if resource:
+                self.grid.remove_resource_at(position)
+            return
+        
+        x, y = position
         if action == Action.UP:
             new_pos = (x, y-1)
         elif action == Action.DOWN:
